@@ -1,0 +1,204 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* Professional Grocery Store Theme - High Contrast & Readable */
+    --background: 0 0% 100%;
+    --foreground: 142 84% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 142 84% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 142 84% 15%;
+
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 142 20% 95%;
+    --secondary-foreground: 142 84% 15%;
+
+    --muted: 142 20% 95%;
+    --muted-foreground: 142 50% 35%;
+
+    --accent: 142 50% 85%;
+    --accent-foreground: 142 84% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 142 20% 85%;
+    --input: 142 20% 95%;
+    --ring: 142 76% 36%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 142 20% 98%;
+    --sidebar-foreground: 142 76% 20%;
+    --sidebar-primary: 142 76% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 142 30% 90%;
+    --sidebar-accent-foreground: 142 76% 20%;
+    --sidebar-border: 142 20% 90%;
+    --sidebar-ring: 142 76% 36%;
+
+    /* Custom Grocery Store Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 142 76% 8%;
+    --foreground: 142 20% 95%;
+
+    --card: 142 76% 10%;
+    --card-foreground: 142 20% 95%;
+
+    --popover: 142 76% 10%;
+    --popover-foreground: 142 20% 95%;
+
+    --primary: 142 76% 50%;
+    --primary-foreground: 142 76% 8%;
+
+    --secondary: 142 30% 20%;
+    --secondary-foreground: 142 20% 95%;
+
+    --muted: 142 30% 20%;
+    --muted-foreground: 142 20% 70%;
+
+    --accent: 142 30% 25%;
+    --accent-foreground: 142 20% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 142 30% 25%;
+    --input: 142 30% 25%;
+    --ring: 142 76% 50%;
+
+    --sidebar-background: 142 76% 8%;
+    --sidebar-foreground: 142 20% 95%;
+    --sidebar-primary: 142 76% 50%;
+    --sidebar-primary-foreground: 142 76% 8%;
+    --sidebar-accent: 142 30% 25%;
+    --sidebar-accent-foreground: 142 20% 95%;
+    --sidebar-border: 142 30% 25%;
+    --sidebar-ring: 142 76% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Custom Grocery Store Styles - Enhanced Readability */
+  .grocery-card {
+    @apply bg-white border-2 border-green-300 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-200;
+  }
+
+  .grocery-button {
+    @apply bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors duration-200 shadow-md;
+  }
+
+  .grocery-button-secondary {
+    @apply bg-green-100 hover:bg-green-200 text-green-900 border-2 border-green-300 font-semibold px-6 py-3 rounded-lg transition-colors duration-200;
+  }
+
+  .metric-card {
+    @apply bg-white border-2 border-green-300 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-200;
+  }
+
+  .metric-value {
+    @apply text-3xl font-bold text-green-800;
+  }
+
+  .metric-label {
+    @apply text-sm font-medium text-green-600 uppercase tracking-wide;
+  }
+
+  .trend-positive {
+    @apply text-green-600;
+  }
+
+  .trend-negative {
+    @apply text-red-600;
+  }
+
+  .status-success {
+    @apply bg-green-100 text-green-800 border border-green-200;
+  }
+
+  .status-warning {
+    @apply bg-yellow-100 text-yellow-800 border border-yellow-200;
+  }
+
+  .status-danger {
+    @apply bg-red-100 text-red-800 border border-red-200;
+  }
+
+  .sidebar-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200;
+  }
+
+  .sidebar-item-active {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .sidebar-item-inactive {
+    @apply text-green-600 hover:bg-green-50 hover:text-green-800;
+  }
+
+  /* Enhanced Table Styles for Better Readability */
+  .enhanced-table {
+    @apply bg-white border-2 border-green-300 rounded-lg overflow-hidden shadow-lg;
+  }
+
+  .enhanced-table th {
+    @apply bg-green-100 text-green-900 font-bold text-sm px-4 py-3 border-b-2 border-green-300;
+  }
+
+  .enhanced-table td {
+    @apply text-green-900 font-medium px-4 py-3 border-b border-green-200;
+  }
+
+  .enhanced-table tr:hover {
+    @apply bg-green-50;
+  }
+
+  /* Enhanced Input Styles */
+  .enhanced-input {
+    @apply bg-white border-2 border-green-300 text-green-900 font-medium px-4 py-3 rounded-lg focus:border-green-500 focus:ring-2 focus:ring-green-200;
+  }
+
+  .enhanced-select {
+    @apply bg-white border-2 border-green-300 text-green-900 font-medium px-4 py-3 rounded-lg focus:border-green-500 focus:ring-2 focus:ring-green-200;
+  }
+
+  /* Better text contrast */
+  .text-high-contrast {
+    @apply text-green-900 font-semibold;
+  }
+
+  .text-medium-contrast {
+    @apply text-green-700 font-medium;
+  }
+}
